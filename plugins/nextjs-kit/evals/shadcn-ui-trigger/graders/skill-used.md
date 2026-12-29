@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"[^"]*shadcn-ui"'
+input_match: '"skill"\s*:\s*"(?:nextjs-kit:)?shadcn"'
 min: 1
 ---

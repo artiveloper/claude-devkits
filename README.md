@@ -19,7 +19,7 @@ claude plugin install frontend-kit@claude-devkits    # 프론트엔드·디자�
 
 # 기술 킷 — 해당 스택을 쓰는 프로젝트만
 claude plugin install python-kit@claude-devkits      # Python 클린코드
-claude plugin install nextjs-kit@claude-devkits      # Next.js·React Query·shadcn/Base UI
+claude plugin install nextjs-kit@claude-devkits      # Next.js·React Query·shadcn
 claude plugin install supabase-kit@claude-devkits    # Supabase 인증·RLS·키 관리
 
 # 도구 킷 — 프로젝트 문서 스캐폴드 (스택 불문)
@@ -78,7 +78,7 @@ plugins/
 ├─ python-kit/                        ← 기술 (Python)
 │  └─ skills/   python-guide/
 ├─ nextjs-kit/                        ← 기술 (Next.js/React 스택)
-│  └─ skills/   nextjs-guide/, react-query-guide/, shadcn-ui/, drizzle-guide/, auth-guide/
+│  └─ skills/   nextjs-guide/, react-query-guide/, shadcn/, drizzle-guide/, auth-guide/
 ├─ supabase-kit/                      ← 기술 (Supabase)
 │  └─ skills/   supabase-guide/
 └─ project-docs-kit/                  ← 도구 (문서 스캐폴드, 스택 불문)
@@ -90,7 +90,7 @@ plugins/
 
 각 킷에는 추가로 두 가지가 있습니다:
 - `evals/` — 스킬 **발동/비발동 회귀 테스트** (`claude plugin eval` 형식, early access). 케이스마다 실제 사용자 프롬프트와 grader가 있다.
-- 긴 기술 스킬의 `references/` — 조건부 상세(마이그레이션 절차 등)를 분리해, 트리거 후 로드 비용을 줄인다. 예: `supabase-guide/references/client-setup.md`, `supabase-guide/references/rls-testing.md`, `nextjs-guide/references/nextjs-16-baseline.md`, `shadcn-ui/references/radix-migration.md`
+- 긴 기술 스킬의 `references/` — 조건부 상세(마이그레이션 절차 등)를 분리해, 트리거 후 로드 비용을 줄인다. 예: `supabase-guide/references/client-setup.md`, `supabase-guide/references/rls-testing.md`, `nextjs-guide/references/nextjs-16-baseline.md`
 
 ### 상시 토큰 비용
 
@@ -146,9 +146,11 @@ plugins/
 | `supabase-guide` | `supabase-kit` | Supabase SSR 인증(`@supabase/ssr`, getClaims/getUser), grant + RLS 2층 권한 모델·정책 성능, pgTAP RLS 테스트, 타입 생성, 마이그레이션·선언적 스키마, 신규 publishable/secret 키. 인증·토큰 갱신 예시는 Next.js App Router 기준 |
 | `nextjs-guide` | `nextjs-kit` | App Router 메커니즘 — 파일 컨벤션, Server/Client 경계와 합성, `loading.tsx`+Suspense 스트리밍, 서버 데이터 보안(DAL/DTO·Server Action 재인가), 캐시·에러 처리, `proxy.ts`와 matcher. **Next.js 16 기준** |
 | `react-query-guide` | `nextjs-kit` | 데이터 레이어 — query keys/options/prefetch, mutation·invalidate·낙관적 업데이트, Server Actions, 실시간 구독, 상태 소유권. 백엔드 무관(데이터 접근 모듈은 자리표시자) |
-| `shadcn-ui` | `nextjs-kit` | Tailwind/shadcn UI 구현 패턴. 프리미티브는 **Base UI(`@base-ui/react`)** 기준 — 합성(render prop), `data-*` 상태 스타일링, 디자인 토큰(CSS 변수)·`data-slot` 덮어쓰기, Sidebar 레이아웃, shadcn CLI 툴링 |
+| `shadcn` | `nextjs-kit` | shadcn/ui 공식 스킬. 프로젝트 설정에 맞춰 컴포넌트 추가·조합, 스타일링, 디자인 시스템, CLI·레지스트리 작업을 안내합니다. [공식 배포 페이지](https://www.skills.sh/shadcn-ui/ui/shadcn) |
 | `drizzle-guide` | `nextjs-kit` | Drizzle ORM — `lib/db/` 구조, PostgreSQL/SQLite 스키마 정의, `drizzle.config.ts`, 마이그레이션(`generate`/`push`/`studio`), Server Action에서 쿼리 패턴, DAL 경계 |
 | `auth-guide` | `nextjs-kit` | Better Auth — `betterAuth()` 서버 설정, `createAuthClient()`·`useSession`, Route Handler, `proxy.ts` 세션 확인, Server Action 재인가, Drizzle adapter용 auth 테이블 스키마 |
+
+`nextjs-kit`에는 [공식 `shadcn` 스킬의 `00d00f6` 스냅샷](https://github.com/shadcn-ui/ui/tree/00d00f6a6c64c5854dcfa5be1351d9f00c57383c/skills/shadcn)이 포함됩니다. 플러그인을 설치하면 함께 로드됩니다.
 
 > 기술 스킬도 **특정 프로젝트에 종속되지 않는다.** 코드 예시는 중립적인 경로(`src/...`, `@/components/ui/*`)와 예시 도메인(`resources`, `catalog_items` 등)을 쓰므로, 프로젝트에 적용할 때 자기 경로·테이블명으로 바꿔 읽으면 된다.
 

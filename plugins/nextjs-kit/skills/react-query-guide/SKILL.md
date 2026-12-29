@@ -5,12 +5,12 @@ description: >
   useMutation + invalidate/낙관적 업데이트, Server Actions(ActionResult 봉투), 실시간 구독 흡수, 상태 소유권 판단.
   React Query, TanStack Query, query key, prefetch, mutation, invalidate, 낙관적 업데이트,
   URL 상태/전역 상태 도구 선택, 신규 feature 데이터 레이어 추가 시 사용.
-  UI 스타일링(shadcn-ui)과 라우팅·Server/Client 경계(nextjs-guide)는 다루지 않는다.
+  UI 스타일링(shadcn)과 라우팅·Server/Client 경계(nextjs-guide)는 다루지 않는다.
 ---
 
 # React Query — 데이터 레이어 패턴
 
-> UI/컴포넌트/Tailwind·shadcn 구현 → `shadcn-ui` 스킬 참조
+> UI/컴포넌트/Tailwind·shadcn 구현 → `shadcn` 스킬 참조
 > Server/Client 경계·`loading.tsx`·route group → `nextjs-guide` 스킬 참조
 > 프레임워크 불문 원칙(상태 4분류·컴포넌트 경계·롤백 필수) → `frontend-architecture` 스킬 참조.
 > **frontend-kit 미설치 시**: 이 문서에 나오는 `frontend-architecture` 참조는 전부 건너뛴다. `backend-architecture` 참조도 backend-kit 설치 시에만 유효하다 — 없는 스킬을 찾거나 로드하려 하지 않는다.
@@ -295,7 +295,7 @@ export function ItemForm() {
 
   return (
     <form onSubmit={form.handleSubmit((data) => mutate(data))}>
-      {/* 폼 필드 — UI 구현은 shadcn-ui 스킬 참조 */}
+      {/* 폼 필드 — UI 구현은 shadcn 스킬 참조 */}
     </form>
   )
 }
@@ -415,7 +415,7 @@ export function useResourceRealtime(resourceId: string) {
 4. `domain/{feature}/hooks/` — `useQuery` / `useMutation` 래퍼
 5. `domain/{feature}/index.ts` — public API re-export
 6. Page (Server Component) — `runPrefetch` + `HydrationBoundary`
-7. Client Components — hooks 사용, UI만 담당 (→ UI 구현은 `shadcn-ui` 스킬)
+7. Client Components — hooks 사용, UI만 담당 (→ UI 구현은 `shadcn` 스킬)
 
 ---
 

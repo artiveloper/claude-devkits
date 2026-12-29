@@ -6,12 +6,12 @@ description: >
   캐시·렌더링 모델, 에러 처리, proxy.ts와 matcher, Next.js 16 기준선.
   Next.js, App Router, RSC, 'use client', server-only, Server Action, loading.tsx, error.tsx, Suspense,
   middleware, proxy.ts, matcher, use cache, Next.js 16 관련 작업 시 사용.
-  클라이언트 데이터 캐싱 구현(react-query-guide)과 UI 스타일링(shadcn-ui)은 다루지 않는다.
+  클라이언트 데이터 캐싱 구현(react-query-guide)과 UI 스타일링(shadcn)은 다루지 않는다.
 ---
 
 # Next.js — App Router 메커니즘
 
-> UI 스타일링(모바일 퍼스트·shadcn 컴포넌트·스켈레톤) → `shadcn-ui` 스킬 참조
+> UI 스타일링(모바일 퍼스트·shadcn 컴포넌트·스켈레톤) → `shadcn` 스킬 참조
 > 데이터 레이어(서버 상태 캐싱·prefetch·mutation) → `react-query-guide` 스킬 참조
 > 프레임워크 불문 구조 원칙(상태 분류·컴포넌트 경계) → `frontend-architecture` 스킬 참조.
 > **frontend-kit 미설치 시**: 이 문서에 나오는 `frontend-architecture`·`design-system` 참조는 전부 건너뛴다 — 없는 스킬을 찾거나 로드하려 하지 않는다.
@@ -49,7 +49,7 @@ src/proxy.ts                    — 요청 앞단 (구 middleware.ts) — app/�
 
 경계 규칙:
 - **데이터 fetch는 Server Component에서 prefetch** → `HydrationBoundary`로 Client에 전달 (→ `react-query-guide` 3절).
-- **UI 상호작용·데이터 훅 소비는 Client Component**가 담당 (컴포넌트 스타일링은 → `shadcn-ui`).
+- **UI 상호작용·데이터 훅 소비는 Client Component**가 담당 (컴포넌트 스타일링은 → `shadcn`).
 - UI 컴포넌트에서 `fetch`/`useEffect`로 직접 패칭 금지 → 도메인 훅 사용 (→ `react-query-guide`).
 
 ```tsx
@@ -81,7 +81,7 @@ export default async function ResourcesPage() {
 ```tsx
 // app/(dashboard)/resources/loading.tsx
 import { Skeleton } from '@/components/ui/skeleton';
-import { TableSkeleton, PageHeaderSkeleton } from '@/components/ui/skeletons';  // 프로젝트 공유 스켈레톤 → shadcn-ui
+import { TableSkeleton, PageHeaderSkeleton } from '@/components/ui/skeletons';  // 프로젝트 공유 스켈레톤 → shadcn
 
 export default function ResourcesLoading() {
   return (
@@ -100,8 +100,8 @@ export default function ResourcesLoading() {
 
 **역할 구분:**
 - `loading.tsx` — **라우트 전환 시**(서버 prefetch 대기) 세그먼트 로딩. Next.js Suspense가 처리.
-- 클라이언트 `isLoading` 분기 — 클라이언트 캐시가 비어 브라우저에서 fetch할 때. (→ `shadcn-ui` 리스트 컴포넌트)
-- 두 경우 모두 로딩 UI는 스켈레톤을 쓰고 "불러오는 중..." 텍스트는 금지 (원칙 → `design-system`, 컴포넌트 → `shadcn-ui`).
+- 클라이언트 `isLoading` 분기 — 클라이언트 캐시가 비어 브라우저에서 fetch할 때. (→ `shadcn` 리스트 컴포넌트)
+- 두 경우 모두 로딩 UI는 스켈레톤을 쓰고 "불러오는 중..." 텍스트는 금지 (원칙 → `design-system`, 컴포넌트 → `shadcn`).
 
 ---
 
